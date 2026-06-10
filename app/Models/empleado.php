@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class empleado extends Model
+{
+    /** @use HasFactory<\Database\Factories\EmpleadoFactory> */
+    use HasFactory;
+    protected $fillable = [
+        "nombre",
+        "dni",
+        "telefono"
+
+    ];
+
+    public function empleados(){
+        return $this->hasMany(empleado::class);
+    }
+}
+
